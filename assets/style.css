@@ -531,3 +531,17 @@ h3 + h4.year{margin-top:8px}
   .fold.fold-upcoming[open] summary{border:0}
   .fold.fold-upcoming .fold-body{padding:0}
 }
+
+/* Desktop: Talks and Teaching lists fully expanded, no toggles */
+@media only screen and (min-width:701px){
+  .fold.fold-flat summary{
+    pointer-events:none;cursor:default;display:block;padding:0;margin:24px 0 10px;
+    font-size:17px;font-weight:600;color:var(--text);
+    border:0 !important;border-radius:0 !important;background:none !important;
+  }
+  .fold.fold-flat summary::before{display:none}
+  .fold.fold-flat .fold-body{padding:0}
+  .fold.fold-flat.fold-year summary{font-size:15px;color:var(--muted);margin:18px 0 2px}
+  .fold.fold-flat.fold-year .fold-body .list{margin-top:4px}
+  h3 + .fold.fold-flat.fold-year summary{margin-top:8px}
+}
