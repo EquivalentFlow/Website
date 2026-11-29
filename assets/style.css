@@ -457,3 +457,17 @@ h3 + h4.year{margin-top:8px}
   .cv-link.mobile-only{display:flex;margin-top:4px}
   .fold{margin:8px 0}
 }
+
+/* Emails under the photo; CV + profiles row at the end of About */
+.portrait-emails{list-style:none;margin:10px 0 0;padding:0;font-size:12.5px;line-height:1.45}
+.portrait-emails li{margin:3px 0}
+.cv-link{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;margin:6px 0 0;font-size:14px}
+.cv-link .sep{color:var(--muted)}
+@media only screen and (max-width:700px){
+  .portrait-emails{font-size:15px;margin-top:2px}
+  .cv-link{font-size:15px}
+}
+.portrait-emails{font-size:12px;white-space:nowrap}
+@media only screen and (max-width:700px){
+  .portrait-emails{font-size:15px;margin-top:12px}
+}
