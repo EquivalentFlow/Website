@@ -487,3 +487,17 @@ h3 + h4.year{margin-top:8px}
 }
 @media only screen and (min-width:701px){ .mobile-only{display:none !important} }
 @media only screen and (max-width:700px){ .site-footer{font-size:14.5px;gap:4px 8px} }
+
+/* Desktop: past-talk years stay collapsible */
+@media only screen and (min-width:701px){
+  .fold.fold-year{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:#fff}
+  .fold.fold-year summary{
+    pointer-events:auto;cursor:pointer;padding:8px 14px;margin:0;
+    font-size:15px;font-weight:600;color:var(--text);
+  }
+  .fold.fold-year summary::before{display:block}
+  .fold.fold-year summary:hover{background:var(--soft);border-radius:10px}
+  .fold.fold-year[open] summary{border-bottom:1px solid var(--line);border-radius:10px 10px 0 0}
+  .fold.fold-year .fold-body{padding:4px 16px 12px}
+  h3 + .fold-year{margin-top:8px}
+}

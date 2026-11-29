@@ -564,7 +564,9 @@ Modified Newtonian Dynamics (MOND) is a framework of theories that adjust Newton
 
     const mq = window.matchMedia("(max-width: 700px)");
     function syncFolds() {
-      document.querySelectorAll("details.fold").forEach(d => { d.open = !mq.matches; });
+      document.querySelectorAll("details.fold").forEach(d => {
+        d.open = !mq.matches && !d.classList.contains("fold-year");
+      });
     }
     syncFolds();
     mq.addEventListener("change", syncFolds);
