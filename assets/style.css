@@ -471,3 +471,19 @@ h3 + h4.year{margin-top:8px}
 @media only screen and (max-width:700px){
   .portrait-emails{font-size:15px;margin-top:12px}
 }
+
+/* Emails under the name (desktop), profile links in the footer */
+.name-emails{margin:-8px 0 18px;font-size:14.5px;display:flex;flex-wrap:wrap;gap:2px 8px}
+.sep{color:var(--muted)}
+.site-footer{
+  max-width:var(--maxw);margin:40px auto 0;padding-top:22px;
+  border-top:2px solid #dcdcdf;
+  display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14.5px;
+}
+@media only screen and (max-width:700px){
+  .desktop-only{display:none !important}
+  .portrait-emails.mobile-only{display:block}
+  .site-footer{font-size:15px;margin-top:32px}
+}
+@media only screen and (min-width:701px){ .mobile-only{display:none !important} }
+@media only screen and (max-width:700px){ .site-footer{font-size:14.5px;gap:4px 8px} }
