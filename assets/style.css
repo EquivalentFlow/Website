@@ -426,3 +426,13 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 .contact-list{list-style:none;margin:16px 0 0;padding:0}
 .contact-list li{margin:6px 0}
 .profile-icons a{font-size:13px;line-height:1.4}
+
+/* Expanded lists (no collapsibles) */
+h4.year{font-size:15px;font-weight:600;color:var(--muted);margin:18px 0 2px}
+h4.year + .list{margin-top:4px}
+h3 + h4.year{margin-top:8px}
+
+/* Scholar / PhilPapers as plain text links under the photo */
+.profile-icons{gap:14px;margin-top:10px}
+.profile-icons a{color:var(--link) !important;font-size:14px;font-weight:500;line-height:1.4 !important}
+.profile-icons a:hover{opacity:1;text-decoration:underline}
