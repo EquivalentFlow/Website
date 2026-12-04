@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&amp;display=swap" />
-  <link rel="stylesheet" href="assets/style.css?v=onepage-20261204tablet" />
+  <link rel="stylesheet" href="assets/style.css?v=onepage-20261204folds" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
   <script type="application/ld+json">
@@ -383,7 +383,7 @@ Modified Newtonian Dynamics (MOND) is a framework of theories that adjust Newton
     </ul>
   </div>
 </details>
-<details class="fold">
+<details class="fold fold-collapse">
   <summary>Edited Collections</summary>
   <div class="fold-body">
 <ul class="list">
@@ -392,7 +392,7 @@ Modified Newtonian Dynamics (MOND) is a framework of theories that adjust Newton
 </ul>
   </div>
 </details>
-<details class="fold">
+<details class="fold fold-collapse">
   <summary>Book Reviews</summary>
   <div class="fold-body">
 <ul class="list">
@@ -400,7 +400,7 @@ Modified Newtonian Dynamics (MOND) is a framework of theories that adjust Newton
     </ul>
   </div>
 </details>
-<details class="fold fold-flat">
+<details class="fold fold-flat fold-collapse">
   <summary>Popular Articles</summary>
   <div class="fold-body">
 <ul class="list">
@@ -414,7 +414,7 @@ Modified Newtonian Dynamics (MOND) is a framework of theories that adjust Newton
     </ul>
   </div>
 </details>
-<details class="fold">
+<details class="fold fold-collapse">
   <summary>PhD Thesis</summary>
   <div class="fold-body">
 <p>
@@ -453,7 +453,7 @@ Modified Newtonian Dynamics (MOND) is a framework of theories that adjust Newton
 </ul>
   </div>
 </details>
-<details class="fold fold-year fold-flat">
+<details class="fold fold-year fold-flat fold-collapse">
   <summary>2025</summary>
   <div class="fold-body">
 <ul class="list">
@@ -470,7 +470,7 @@ Modified Newtonian Dynamics (MOND) is a framework of theories that adjust Newton
       </ul>
   </div>
 </details>
-<details class="fold fold-year fold-flat">
+<details class="fold fold-year fold-flat fold-collapse">
   <summary>2024</summary>
   <div class="fold-body">
 <ul class="list">
@@ -481,7 +481,7 @@ Modified Newtonian Dynamics (MOND) is a framework of theories that adjust Newton
       </ul>
   </div>
 </details>
-<details class="fold fold-year fold-flat">
+<details class="fold fold-year fold-flat fold-collapse">
   <summary>2023</summary>
   <div class="fold-body">
 <ul class="list">
@@ -493,7 +493,7 @@ Modified Newtonian Dynamics (MOND) is a framework of theories that adjust Newton
       </ul>
   </div>
 </details>
-<details class="fold fold-year fold-flat">
+<details class="fold fold-year fold-flat fold-collapse">
   <summary>2022</summary>
   <div class="fold-body">
 <ul class="list">
@@ -503,7 +503,7 @@ Modified Newtonian Dynamics (MOND) is a framework of theories that adjust Newton
       </ul>
   </div>
 </details>
-<details class="fold fold-year fold-flat">
+<details class="fold fold-year fold-flat fold-collapse">
   <summary>2021</summary>
   <div class="fold-body">
 <ul class="list">
@@ -514,7 +514,7 @@ Modified Newtonian Dynamics (MOND) is a framework of theories that adjust Newton
       </ul>
   </div>
 </details>
-<details class="fold fold-year fold-flat">
+<details class="fold fold-year fold-flat fold-collapse">
   <summary>2020</summary>
   <div class="fold-body">
 <ul class="list">
@@ -536,7 +536,7 @@ Modified Newtonian Dynamics (MOND) is a framework of theories that adjust Newton
 </ul>
   </div>
 </details>
-<details class="fold fold-flat">
+<details class="fold fold-flat fold-collapse">
   <summary>Conferences Organised</summary>
   <div class="fold-body">
 <ul class="list">
@@ -558,10 +558,10 @@ Modified Newtonian Dynamics (MOND) is a framework of theories that adjust Newton
 <ul class="list">
         <li><em>Logic II</em>, BA in Philosophy, USI, Lugano, Spring 2027</li>
         <li><em>Research Seminar</em>, MA in Philosophy, USI, Lugano, Fall 2026</li>
-        <li><em>Philosophy of Science and Technology</em>, Polytechnic University of Milan, Fall 2026 (teaching assistant)</li>
+        <li><em>Philosophy of Science and Technology</em>, Polytechnic University of Milan, Fall 2026 (TA)</li>
         <li><em>Research Seminar</em>, MA in Philosophy, USI, Lugano, Fall 2025</li>
-        <li><em>Knowledge and Reality</em>, University of Bristol, Spring 2023 (teaching assistant)</li>
-        <li><em>Logic and Critical Thinking</em>, University of Bristol, Fall 2022 (teaching assistant)</li>
+        <li><em>Knowledge and Reality</em>, University of Bristol, Spring 2023 (TA)</li>
+        <li><em>Logic and Critical Thinking</em>, University of Bristol, Fall 2022 (TA)</li>
       </ul>
         </div>
       </details>
@@ -609,6 +609,14 @@ Modified Newtonian Dynamics (MOND) is a framework of theories that adjust Newton
     }
     syncFolds();
     mq.addEventListener("change", syncFolds);
+
+    // Item counts on collapsible headings, e.g. "2025 (12)"
+    document.querySelectorAll("details.fold.fold-collapse").forEach(d => {
+      const n = d.querySelectorAll(".fold-body li").length;
+      const sum = d.querySelector("summary");
+      if (n > 1 && sum && !sum.querySelector(".fold-count"))
+        sum.insertAdjacentHTML("beforeend", ` <span class="fold-count">(${n})</span>`);
+    });
 
     // Highlight the menu entry of the section in view
     const links = [...document.querySelectorAll('.side-nav a[href^="#"]')];
