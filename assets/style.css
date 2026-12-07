@@ -667,3 +667,12 @@ h3 + h4.year{margin-top:8px}
 }
 @media only screen and (min-width:701px){ .show-more{display:none !important} }
 @media only screen and (max-width:380px){ .site-name{font-size:22px} }
+
+/* Photo: square corners, slightly larger */
+@media only screen and (min-width:701px){
+  .portrait{width:215px}
+  .portrait .avatar{width:215px !important;border-radius:0 !important}
+}
+@media only screen and (max-width:700px){
+  .portrait .avatar{width:min(205px,100%) !important;border-radius:0 !important;box-shadow:none}
+}
