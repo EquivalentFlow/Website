@@ -670,6 +670,7 @@ h3 + h4.year{margin-top:8px}
 
 /* Research: highlighted keywords */
 #about .kw,#research .kw{font-weight:500}
+#research .kw{background:linear-gradient(transparent 70%, #eef2fb 70%);padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 /* ——— Preview: Abstract as an inline link with a chevron ——— */
 .toggle-abstract.abs-link{
@@ -709,4 +710,4 @@ h3 + h4.year{margin-top:8px}
 }
 
 /* "Curriculum Vitae" link: between regular and medium (Plex is loaded in static weights only) */
-.cv-text{font-weight:400;-webkit-text-stroke:0.25px currentColor}
+.cv-text{font-weight:500}
