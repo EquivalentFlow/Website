@@ -671,3 +671,43 @@ h3 + h4.year{margin-top:8px}
 /* Research: highlighted keywords */
 #about .kw{background:linear-gradient(transparent 70%, #eef2fb 70%);padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #research .kw{font-weight:500;background:linear-gradient(transparent 62%, #e8eefb 62%);padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* ——— Preview: Abstract as an inline link with a chevron ——— */
+.toggle-abstract.abs-link{
+  display:inline;padding:0;margin:0;border:0;background:none;border-radius:0;
+  color:var(--link);font:inherit;font-weight:500;line-height:inherit;cursor:pointer;
+}
+.toggle-abstract.abs-link:hover{background:none;border:0;text-decoration:underline}
+.abs-link .chev{
+  display:inline-block;width:6px;height:6px;margin:0 2px 2px 6px;
+  border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;
+  transform:rotate(45deg);transition:transform .15s ease;vertical-align:middle;
+}
+.abs-link[aria-expanded="true"] .chev{transform:rotate(-135deg);margin-bottom:-2px}
+
+/* ——— Preview (mobile): folds shown as h3 headings with a chevron ——— */
+.only-mob{display:none}
+@media only screen and (max-width:700px){
+  .only-mob{display:inline}.only-desk{display:none}
+  h3.other-writing-h, h3.recent-talks-h{display:none !important}
+  :is(#publications .fold:not(.fold-open):not(.fold-upcoming), #events .fold-talks, #events .fold-events){border:0 !important;margin:12px 0 0}
+  :is(#publications .fold:not(.fold-open):not(.fold-upcoming), #events .fold-talks, #events .fold-events) > summary{
+    font-size:18px !important;font-weight:600 !important;padding:1px 0 !important;margin:0 !important;flex-direction:row;justify-content:flex-start;gap:0;color:var(--text) !important;
+    pointer-events:auto;cursor:pointer;
+  }
+  :is(#publications .fold:not(.fold-open):not(.fold-upcoming), #events .fold-talks, #events .fold-events) > summary::before{
+    display:block !important;order:2;margin:0 0 3px 10px;width:7px;height:7px;border-color:var(--muted);color:var(--muted);
+    transform:rotate(45deg)
+  }
+  :is(#publications .fold:not(.fold-open):not(.fold-upcoming), #events .fold-talks, #events .fold-events)[open] > summary::before{transform:rotate(-135deg)}
+  :is(#publications .fold:not(.fold-open):not(.fold-upcoming), #events .fold-talks, #events .fold-events) > summary .fold-count{display:inline !important;order:1;margin-left:8px;font-weight:400}
+  :is(#publications .fold:not(.fold-open):not(.fold-upcoming), #events .fold-talks, #events .fold-events) .fold-body{padding:6px 0 4px !important}
+  #publications .pub-list + h3.other-writing-h + .fold{margin-top:22px}
+  #events .fold-upcoming + h3.recent-talks-h + .fold-talks{margin-top:18px}
+  .content > .section{margin-bottom:26px !important}
+  .content > .section + .section{padding-top:22px !important}
+  .content > .section h2{margin-bottom:14px}
+}
+
+/* "Curriculum Vitae" link: between regular and medium (Plex is loaded in static weights only) */
+.cv-text{font-weight:400;-webkit-text-stroke:0.25px currentColor}
