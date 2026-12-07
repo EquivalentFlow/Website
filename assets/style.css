@@ -595,27 +595,27 @@ h3 + h4.year{margin-top:8px}
 
 /* ——— Tidy pass (Dec 2026) ——— */
 /* Abstract: inline in the links line, but distinct — tinted chip with a chevron */
-.pub-meta-inline .toggle-abstract{
-  display:inline-flex;align-items:center;gap:5px;
-  margin:0 0 0 2px;padding:2px 8px 2px 9px;vertical-align:baseline;
+.pub-row > .toggle-abstract{
+  display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
+  margin:1px 0 0 0;padding:4px 10px 4px 11px;
   border:0;border-radius:999px;
   background:#e8f0fe;color:var(--link);
   font:inherit;font-size:0.96em;font-weight:600;line-height:1.45;
   cursor:pointer;transition:background .15s ease;
 }
-.pub-meta-inline .toggle-abstract::after{
+.pub-row > .toggle-abstract::after{
   content:"";width:5px;height:5px;margin-top:-2px;
   border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
   transform:rotate(45deg);transition:transform .15s ease;
 }
-.pub-meta-inline .toggle-abstract[aria-expanded="true"]::after{transform:rotate(-135deg);margin-top:3px}
-.pub-meta-inline .toggle-abstract:hover{background:#d6e4fd}
-.pub-meta-inline .toggle-abstract:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.pub-row > .toggle-abstract[aria-expanded="true"]::after{transform:rotate(-135deg);margin-top:3px}
+.pub-row > .toggle-abstract:hover{background:#d6e4fd}
+.pub-row > .toggle-abstract:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .pub-card .abstract{
   margin-top:8px;padding:10px 14px;border-left:3px solid #e8f0fe;
   background:#fafbfc;border-radius:0 6px 6px 0;font-size:0.95em;
 }
-@media (max-width:650px){ .pub-row{gap:0} }
+
 
 /* Uniform subheadings: same size, same spacing; closed toggles stack compactly */
 @media only screen and (min-width:701px){
@@ -627,3 +627,5 @@ h3 + h4.year{margin-top:8px}
   .content .fold.fold-year > summary{margin:6px 0}
   .content h3 + .fold.fold-year > summary{margin-top:4px}
 }
+
+.talks-more{margin:10px 0 0}
