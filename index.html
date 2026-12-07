@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&amp;display=swap" />
-  <link rel="stylesheet" href="assets/style.css?v=onepage-20261207e" />
+  <link rel="stylesheet" href="assets/style.css?v=onepage-20261207f" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
   <script type="application/ld+json">
@@ -67,7 +67,7 @@
       <a href="#research">Research</a>
       <a href="#publications">Publications</a>
       <a href="#events">Events</a>
-      <a href="assets/CV.pdf?v=2026-12d" target="_blank" rel="noopener noreferrer">CV <span class="small">(PDF)</span></a>
+      <a href="assets/CV.pdf?v=2026-12e" target="_blank" rel="noopener noreferrer">CV <span class="small">(PDF)</span></a>
     </nav>
   </aside>
 
@@ -81,7 +81,7 @@
           <a class="nav-btn" href="#research">Research</a>
           <a class="nav-btn" href="#publications">Publications</a>
           <a class="nav-btn" href="#events">Events</a>
-          <a class="nav-btn" href="assets/CV.pdf?v=2026-12d" target="_blank" rel="noopener noreferrer">CV</a>
+          <a class="nav-btn" href="assets/CV.pdf?v=2026-12e" target="_blank" rel="noopener noreferrer">CV</a>
         </div>
       </details>
     </header>
@@ -93,7 +93,7 @@
         <span class="sep" aria-hidden="true">/</span>
         <a href="mailto:lorenzo.lorenzetti.ac@gmail.com">lorenzo.lorenzetti.ac@gmail.com</a>
         <span class="sep" aria-hidden="true">/</span>
-        <a href="assets/CV.pdf?v=2026-12d" target="_blank" rel="noopener noreferrer">Curriculum Vitae</a>
+        <a href="assets/CV.pdf?v=2026-12e" target="_blank" rel="noopener noreferrer">Curriculum Vitae</a>
       </p>
       <div class="bio">
         <div class="portrait">
@@ -101,7 +101,7 @@
           <ul class="portrait-emails mobile-only" aria-label="Email addresses">
             <li><a href="mailto:lorenzo.lorenzetti@usi.ch">lorenzo.lorenzetti<wbr>@usi.ch</a></li>
             <li><a href="mailto:lorenzo.lorenzetti.ac@gmail.com">lorenzo.lorenzetti.ac<wbr>@gmail.com</a></li>
-            <li><a href="assets/CV.pdf?v=2026-12d" target="_blank" rel="noopener noreferrer">Curriculum Vitae</a></li>
+            <li><a href="assets/CV.pdf?v=2026-12e" target="_blank" rel="noopener noreferrer">Curriculum Vitae</a></li>
           </ul>
         </div>
         <p>
@@ -367,6 +367,7 @@ Modified Newtonian Dynamics (MOND) is a framework of theories that adjust Newton
 <details class="fold">
   <summary>Papers in Preparation</summary>
   <div class="fold-body">
+<p class="small fold-note">Drafts available upon request.</p>
 <ul class="list">
       <li>A paper on functional reduction in biochemistry (with Francesca Bellazzi)</li>
       <li>A paper on the formal characterisation of functionalism (with Joshua Babic)</li>
@@ -466,6 +467,17 @@ Modified Newtonian Dynamics (MOND) is a framework of theories that adjust Newton
 
     document.querySelectorAll(".mobile-menu-panel a").forEach(a =>
       a.addEventListener("click", () => a.closest("details").removeAttribute("open")));
+
+    // Where a fold is shown as a plain heading (desktop, and "Upcoming" everywhere),
+    // its title can be selected and copied but clicking it does not collapse the list
+    const plainHeadings = window.matchMedia("(min-width: 701px)");
+    document.querySelectorAll(".fold > summary").forEach(sum => {
+      sum.addEventListener("click", e => {
+        const f = sum.parentElement;
+        if (f.classList.contains("fold-collapse")) return;
+        if (plainHeadings.matches || f.classList.contains("fold-upcoming")) e.preventDefault();
+      });
+    });
 
     const mq = window.matchMedia("(max-width: 700px)");
     function syncFolds() {

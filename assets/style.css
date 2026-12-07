@@ -618,3 +618,14 @@ h3 + h4.year{margin-top:8px}
 .link-row{display:flex;flex-wrap:wrap;gap:4px 10px;margin:0}
 .section h2 + .link-row{margin-top:6px}
 
+
+/* Fold titles shown as plain headings: selectable text, no toggling (see script) */
+@media only screen and (min-width:701px){
+  .fold summary,.fold.fold-flat summary{pointer-events:auto;cursor:text;user-select:text;-webkit-user-select:text}
+}
+.fold.fold-upcoming summary{pointer-events:auto;cursor:text;user-select:text;-webkit-user-select:text}
+.fold-note{margin:2px 0 6px}
+@media only screen and (min-width:701px){
+  .fold:not(.fold-collapse) > summary:hover{background:none !important}
+}
+.fold.fold-upcoming > summary:hover{background:none !important}
