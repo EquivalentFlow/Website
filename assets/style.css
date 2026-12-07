@@ -629,3 +629,41 @@ h3 + h4.year{margin-top:8px}
   .fold:not(.fold-collapse) > summary:hover{background:none !important}
 }
 .fold.fold-upcoming > summary:hover{background:none !important}
+
+/* ——— Mobile refinements (Dec 2026) ——— */
+@media only screen and (max-width:700px){
+  .site-name{font-weight:700;font-size:25px;letter-spacing:-.005em}
+
+  /* Collapsible lists: light rows with hairlines instead of boxed cards */
+  .fold{border:0;border-top:1px solid var(--line);border-radius:0;margin:0;background:none}
+  .fold + .fold:not(.fold-open):not(.fold-upcoming){border-top:1px solid var(--line)}
+  .fold summary{padding:13px 2px;font-weight:600;font-size:16px;justify-content:space-between;flex-direction:row-reverse;gap:12px}
+  .fold summary::before{margin:0 4px 0 0;width:7px;height:7px;color:var(--muted);transform:rotate(45deg)}
+  .fold[open] summary::before{transform:rotate(-135deg)}
+  .fold summary:hover{background:none}
+  .fold[open] summary{border-bottom:0;border-radius:0}
+  .fold summary .fold-count{margin-right:auto;margin-left:6px}
+  .fold-body{padding:0 2px 12px}
+  h3.mobile-only + .fold{margin-top:4px}
+  .fold:not(.fold-open):not(.fold-upcoming):last-of-type,
+  .fold:not(.fold-open):not(.fold-upcoming) + :not(.fold){border-bottom:1px solid var(--line)}
+
+  /* Events: always open, shown as plain headings */
+  .fold.fold-open{border:0;margin:0}
+  .fold.fold-upcoming{border:0}
+  .fold.fold-upcoming summary,.fold.fold-open summary{flex-direction:row;justify-content:flex-start}
+  .fold.fold-open summary{pointer-events:auto;cursor:text;user-select:text;-webkit-user-select:text;padding:0;flex-direction:row}
+  .fold.fold-open summary::before{display:none}
+  .fold.fold-open .fold-count{display:none}
+  .fold.fold-year.fold-open summary{font-size:15px;font-weight:600;color:var(--muted);margin:4px 0 2px}
+  .fold.fold-heading summary{font-size:18px;color:var(--text);margin:26px 0 8px}
+  .fold.fold-open .fold-body{padding:0}
+
+  .list.is-trimmed > li.trim-extra{display:none}
+  .show-more{
+    display:inline-block;margin:2px 0 0 18px;padding:0;border:0;background:none;
+    color:var(--link);font:inherit;font-size:15px;cursor:pointer;
+  }
+}
+@media only screen and (min-width:701px){ .show-more{display:none !important} }
+@media only screen and (max-width:380px){ .site-name{font-size:22px} }

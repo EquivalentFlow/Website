@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&amp;display=swap" />
-  <link rel="stylesheet" href="assets/style.css?v=onepage-20261207f" />
+  <link rel="stylesheet" href="assets/style.css?v=onepage-20261207g" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
   <script type="application/ld+json">
@@ -411,7 +411,7 @@ Modified Newtonian Dynamics (MOND) is a framework of theories that adjust Newton
 </details>
 
 <h3>Recent Talks</h3>
-<details class="fold fold-year fold-flat">
+<details class="fold fold-year fold-flat fold-open">
   <summary>2026</summary>
   <div class="fold-body">
 <ul class="list">
@@ -428,8 +428,7 @@ Modified Newtonian Dynamics (MOND) is a framework of theories that adjust Newton
   </div>
 </details>
 
-<h3 class="mobile-only">Organisation</h3>
-<details class="fold">
+<details class="fold fold-open fold-heading">
   <summary>Recent Events Organised</summary>
   <div class="fold-body">
 <ul class="list">
@@ -475,19 +474,39 @@ Modified Newtonian Dynamics (MOND) is a framework of theories that adjust Newton
       sum.addEventListener("click", e => {
         const f = sum.parentElement;
         if (f.classList.contains("fold-collapse")) return;
-        if (plainHeadings.matches || f.classList.contains("fold-upcoming")) e.preventDefault();
+        if (plainHeadings.matches || f.classList.contains("fold-upcoming") || f.classList.contains("fold-open")) e.preventDefault();
       });
     });
 
     const mq = window.matchMedia("(max-width: 700px)");
     function syncFolds() {
       document.querySelectorAll("details.fold").forEach(d => {
-        if (mq.matches) d.open = d.classList.contains("fold-upcoming");
+        if (mq.matches) d.open = d.classList.contains("fold-upcoming") || d.classList.contains("fold-open");
         else d.open = !d.classList.contains("fold-collapse") || d.classList.contains("fold-start-open");
       });
     }
     syncFolds();
     mq.addEventListener("change", syncFolds);
+
+    // Mobile: long talk lists show the first few items and a "show all" link
+    document.querySelectorAll("details.fold-year .list").forEach(list => {
+      const items = list.querySelectorAll(":scope > li");
+      const keep = 4;
+      if (items.length <= keep + 1) return;
+      list.classList.add("is-trimmed");
+      items.forEach((li, k) => { if (k >= keep) li.classList.add("trim-extra"); });
+      const btn = document.createElement("button");
+      btn.type = "button"; btn.className = "show-more mobile-only";
+      const label = () => list.classList.contains("is-trimmed")
+        ? `Show all ${items.length} talks` : "Show fewer";
+      btn.textContent = label();
+      btn.addEventListener("click", () => {
+        list.classList.toggle("is-trimmed");
+        btn.textContent = label();
+        if (list.classList.contains("is-trimmed")) list.closest("details").scrollIntoView({block: "start"});
+      });
+      list.after(btn);
+    });
 
     // Item counts on collapsible headings, e.g. "2025 (12)"
     document.querySelectorAll("details.fold.fold-collapse").forEach(d => {
