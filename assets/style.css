@@ -669,8 +669,7 @@ h3 + h4.year{margin-top:8px}
 @media only screen and (max-width:380px){ .site-name{font-size:22px} }
 
 /* Research: highlighted keywords */
-#about .kw{background:linear-gradient(transparent 70%, #eef2fb 70%);padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-#research .kw{font-weight:500;background:linear-gradient(transparent 62%, #e8eefb 62%);padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#about .kw,#research .kw{font-weight:400;-webkit-text-stroke:0.25px currentColor}
 
 /* ——— Preview: Abstract as an inline link with a chevron ——— */
 .toggle-abstract.abs-link{
