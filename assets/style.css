@@ -711,3 +711,9 @@ h3 + h4.year{margin-top:8px}
 
 /* "Curriculum Vitae" link: between regular and medium (Plex is loaded in static weights only) */
 .cv-text{font-weight:500}
+
+/* Papers in preparation: a., b., c. */
+ol.alpha-list{list-style:lower-alpha;padding-left:1.7em}
+ol.alpha-list > li::marker{color:var(--muted)}
+/* Desktop: no "2026" label under Recent Talks */
+@media only screen and (min-width:701px){ #events .fold-talks > summary{display:none} }
