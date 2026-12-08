@@ -717,3 +717,7 @@ h3 + h4.year{margin-top:8px}
 
 /* Footer links: between regular and medium (Plex loads static weights only) */
 .site-footer a{font-weight:400;-webkit-text-stroke:0.25px currentColor}
+
+/* Small document icon after "Curriculum Vitae" */
+.cv-text{white-space:nowrap}
+.cv-ic{width:.72em;height:.84em;margin-left:.32em;vertical-align:-.04em;opacity:.85}
