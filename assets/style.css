@@ -710,7 +710,7 @@ h3 + h4.year{margin-top:8px}
 }
 
 /* "Curriculum Vitae" link: between regular and medium (Plex is loaded in static weights only) */
-.cv-text{font-weight:500}
+.cv-text{font-weight:400}
 
 /* Desktop: no "2026" label under Recent Talks */
 @media only screen and (min-width:701px){ #events .fold-talks > summary{display:none} }
